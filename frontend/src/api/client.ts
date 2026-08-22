@@ -25,7 +25,10 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     credentials: 'include', // CRITICAL for HttpOnly cookies
   };
 
-  const baseUrl = import.meta.env.VITE_API_URL || '/api';
+  let baseUrl = import.meta.env.VITE_API_URL || '/api';
+  if (baseUrl !== '/api' && !baseUrl.endsWith('/api')) {
+    baseUrl = baseUrl.replace(/\/$/, '') + '/api';
+  }
   const response = await fetch(`${baseUrl}${endpoint}`, config);
   const data = await response.json().catch(() => null);
 
